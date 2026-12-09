@@ -1,7 +1,8 @@
 import { useMemo, useRef, useState } from "react";
 
 const supportedTypes = ["jpg", "jpeg", "png", "mp4", "avi", "mov", "mkv"];
-const API_URL = "http://127.0.0.1:8000";
+const isLocalHost = ["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname);
+const API_URL = isLocalHost ? "http://127.0.0.1:8000" : "";
 
 const emptySummary = {
   human: 0,
@@ -771,6 +772,11 @@ export default function App() {
 
   async function handleRunDetection() {
     if (!selectedFile) return;
+
+    if (!API_URL) {
+      setStatus({ message: "Online research preview: detection is not available in this deployment.", type: "info" });
+      return;
+    }
 
     setRunning(true);
     setStatus({

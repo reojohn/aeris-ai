@@ -1,43 +1,19 @@
-# Local dependencies and generated frontend files
+node_modules/
+dist/
+.vercel/
+.env
+.env.*
+*.log
+
+# Deployment exclusions
 node_modules/
 dist/
 .vite/
-
-# Python caches and local virtual environments
 __pycache__/
-*.py[cod]
-.pytest_cache/
-.venv/
-venv/
-
-# Private media and generated analysis files
+*.pyc
 /backend/uploads/
 /backend/outputs/
-
-# Local configuration and secrets
 .env
-.env.*
-!.env.example
-*.log
-
-# OS metadata
-.DS_Store
-Thumbs.db
-Desktop.ini
-
-# Dependencies, cache, uploads, and generated outputs
-node_modules/
-__pycache__/
-*.pyc
-backend/uploads/
-backend/outputs/
-.env
-
-# Cache, dependencies, and runtime files
-.vite/
-node_modules/
-__pycache__/
-*.pyc
-backend/uploads/
-backend/outputs/
-.env
+.env.local
+.venv/
+venv/

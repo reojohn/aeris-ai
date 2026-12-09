@@ -1,4 +1,4 @@
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 
 const supportedTypes = ["jpg", "jpeg", "png", "mp4", "avi", "mov", "mkv"];
 const isLocalHost = ["localhost", "127.0.0.1", "[::1]"].includes(window.location.hostname);
@@ -712,6 +712,46 @@ function ModelItem({ title, value, icon }) {
   );
 }
 
+function ResearchApiStatus() {
+  const url = (import.meta.env.VITE_RESEARCH_API_URL || "").trim();
+  const [state, setState] = useState(url ? "Checking research API…" : "Research API not configured");
+
+  useEffect(() => {
+    if (!url) return;
+    const controller = new AbortController();
+    let active = true;
+    const timer = window.setTimeout(() => controller.abort(), 90000);
+    async function check() {
+      try {
+        const response = await fetch(url, { signal: controller.signal, credentials: "omit" });
+        if (!response.ok) throw new Error("Unexpected response");
+        const data = await response.json();
+        if (data.status !== "ok" || data.mode !== "research_preview" || data.inference_available !== false) {
+          throw new Error("Unexpected research API status");
+        }
+        if (active) setState("Research API online");
+      } catch {
+        if (active) setState("Research API unavailable or waking up — refresh to retry");
+      } finally {
+        window.clearTimeout(timer);
+      }
+    }
+    check();
+    return () => {
+      active = false;
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [url]);
+
+  return (
+    <section className="rounded-xl border border-sky-400/20 bg-slate-900/70 px-4 py-3 text-sm text-slate-200" aria-label="Research service status">
+      <p role="status" className="font-semibold text-sky-200">{state}</p>
+      <p className="mt-1 text-slate-300">Online research preview only. Media inference is not available.</p>
+    </section>
+  );
+}
+
 export default function App() {
   const fileInputRef = useRef(null);
   const [selectedFile, setSelectedFile] = useState(null);
@@ -856,6 +896,7 @@ export default function App() {
 
       <main className="main-shell">
         <Hero />
+        {!isLocalHost && <ResearchApiStatus />}
 
         <section className="grid gap-6 xl:grid-cols-[380px_minmax(0,1fr)]">
           <UploadPanel

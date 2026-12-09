@@ -32,3 +32,12 @@ __pycache__/
 backend/uploads/
 backend/outputs/
 .env
+
+# Cache, dependencies, and runtime files
+.vite/
+node_modules/
+__pycache__/
+*.pyc
+backend/uploads/
+backend/outputs/
+.env

@@ -32,7 +32,10 @@ ALIASES = {
     "quad_copter": "quadcopter",
 }
 
-raw_origins = os.getenv("ALLOWED_ORIGINS", "http://127.0.0.1:5173,http://localhost:5173")
+raw_origins = os.getenv(
+    "ALLOWED_ORIGINS",
+    "https://aeris-ai-hazel.vercel.app,http://127.0.0.1:5173,http://localhost:5173",
+)
 allowed_origins = [origin.strip().rstrip("/") for origin in raw_origins.split(",") if origin.strip()]
 
 app = FastAPI(title="Aerial Threat Detection YOLOv8 Backend")
@@ -159,7 +162,7 @@ async def detect(request: Request, file: UploadFile = File(...), confidence: flo
         raise HTTPException(status_code=500, detail="Detection finished, but no output preview file was found.")
 
     relative_output = output_file.relative_to(OUTPUT_DIR).as_posix()
-    base_url = os.getenv("PUBLIC_BACKEND_URL", str(request.base_url)).rstrip("/")
+    base_url = os.getenv("PUBLIC_BACKEND_URL", "https://aeris-ai-backend.onrender.com").rstrip("/")
     return {
         "success": True,
         "summary": summarize(results),

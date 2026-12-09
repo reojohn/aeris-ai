@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Dict, List, Optional
 
 import uvicorn
-from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, Request, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from ultralytics import YOLO
@@ -14,7 +14,7 @@ BASE_DIR = Path(__file__).resolve().parents[1]
 BACKEND_DIR = BASE_DIR / "backend"
 UPLOAD_DIR = BACKEND_DIR / "uploads"
 OUTPUT_DIR = BACKEND_DIR / "outputs"
-MODEL_PATH = BASE_DIR / "model" / "best.pt"
+MODEL_PATH = Path(os.getenv("MODEL_PATH", str(BASE_DIR / "model" / "best.pt")))
 
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -32,10 +32,14 @@ ALIASES = {
     "quad_copter": "quadcopter",
 }
 
+raw_origins = os.getenv("ALLOWED_ORIGINS", "http://127.0.0.1:5173,http://localhost:5173")
+allowed_origins = [origin.strip().rstrip("/") for origin in raw_origins.split(",") if origin.strip()]
+
 app = FastAPI(title="Aerial Threat Detection YOLOv8 Backend")
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://127.0.0.1:5173", "http://localhost:5173"],
+    allow_origins=allowed_origins,
+    allow_origin_regex=r"https://.*\.vercel\.app",
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -43,6 +47,7 @@ app.add_middleware(
 app.mount("/outputs", StaticFiles(directory=str(OUTPUT_DIR)), name="outputs")
 
 MODEL: Optional[YOLO] = None
+
 
 def get_model() -> YOLO:
     global MODEL
@@ -55,16 +60,20 @@ def get_model() -> YOLO:
         MODEL = YOLO(str(MODEL_PATH))
     return MODEL
 
+
 def safe_name(filename: str) -> str:
     cleaned = "".join(ch if ch.isalnum() or ch in "._-" else "_" for ch in filename)
     return cleaned[:180] or "upload"
 
+
 def empty_summary() -> Dict[str, int]:
     return {name: 0 for name in TARGET_CLASSES}
+
 
 def normalize_class(name: str) -> str:
     value = str(name).strip().lower()
     return ALIASES.get(value, value)
+
 
 def summarize(results) -> Dict[str, int]:
     summary = empty_summary()
@@ -79,6 +88,7 @@ def summarize(results) -> Dict[str, int]:
                 summary[cls_name] = 0
             summary[cls_name] += 1
     return summary
+
 
 def find_latest_output(run_dir: Path, source_ext: str) -> Optional[Path]:
     candidates: List[Path] = []
@@ -96,6 +106,7 @@ def find_latest_output(run_dir: Path, source_ext: str) -> Optional[Path]:
         return None
     return max(candidates, key=lambda p: p.stat().st_mtime)
 
+
 @app.get("/")
 def health_check():
     model_names = None
@@ -112,8 +123,9 @@ def health_check():
         "model_names": model_names,
     }
 
+
 @app.post("/detect")
-async def detect(file: UploadFile = File(...), confidence: float = Form(0.25)):
+async def detect(request: Request, file: UploadFile = File(...), confidence: float = Form(0.25)):
     suffix = Path(file.filename or "").suffix.lower()
     if suffix not in IMAGE_EXTS and suffix not in VIDEO_EXTS:
         raise HTTPException(status_code=400, detail="Unsupported file type. Use JPG, PNG, WEBP, MP4, AVI, MOV, or MKV.")
@@ -147,15 +159,18 @@ async def detect(file: UploadFile = File(...), confidence: float = Form(0.25)):
         raise HTTPException(status_code=500, detail="Detection finished, but no output preview file was found.")
 
     relative_output = output_file.relative_to(OUTPUT_DIR).as_posix()
+    base_url = os.getenv("PUBLIC_BACKEND_URL", str(request.base_url)).rstrip("/")
     return {
         "success": True,
         "summary": summarize(results),
-        "output_url": f"http://127.0.0.1:8000/outputs/{relative_output}",
+        "output_url": f"{base_url}/outputs/{relative_output}",
         "output_path": str(output_file),
         "confidence": confidence,
         "classes": TARGET_CLASSES,
         "model_names": model.names,
     }
 
+
 if __name__ == "__main__":
-    uvicorn.run("app:app", host="127.0.0.1", port=8000, reload=False, app_dir=str(BACKEND_DIR))
+    port = int(os.getenv("PORT", "8000"))
+    uvicorn.run("app:app", host="0.0.0.0", port=port, reload=False, app_dir=str(BACKEND_DIR))

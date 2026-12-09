@@ -722,3 +722,27 @@
   #summaryCards > div::after, .premium-card .my-5.grid > div::after { width: 29px; height: 29px; background-size: 16px 16px, auto; right: 12px; }
   .premium-card .my-5.grid > div { padding-right: 50px; }
 }
+
+/* Desktop sticky sidebar fix */
+@media (min-width: 1024px) {
+  body {
+    overflow-x: clip;
+  }
+
+  .app-sidebar {
+    position: sticky;
+    top: 18px;
+    align-self: start;
+    max-height: calc(100vh - 36px);
+    max-height: calc(100dvh - 36px);
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 1023px) {
+  .app-sidebar {
+    position: static;
+    max-height: none;
+    overflow: visible;
+  }
+}

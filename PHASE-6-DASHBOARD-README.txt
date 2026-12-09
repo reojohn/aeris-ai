@@ -1,0 +1,1 @@
+Apply these files to the project root. This patch updates the dashboard visual design only and does not change backend, model, or detection logic.

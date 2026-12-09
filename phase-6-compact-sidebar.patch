@@ -1,0 +1,66 @@
+--- a/src/App.jsx
++++ b/src/App.jsx
+@@ -161,12 +161,6 @@
+     { label: "Safeguards", state: "Policy" }
+   ];
+ 
+-  const safeguards = [
+-    "Local analysis node only",
+-    "Human review required",
+-    "Research prototype configuration"
+-  ];
+-
+   return (
+     <aside className="app-sidebar">
+       <div className="sidebar-brand-wrap">
+@@ -217,14 +211,9 @@
+         </div>
+ 
+         <p className="text-[13px] leading-relaxed text-slate-300">
+-          AERIS AI is presented as a controlled computer vision research console for aerial media review and classification demonstrations.
++          Local research prototype. Human review required. Not for operational use.
+         </p>
+ 
+-        <div className="mission-tags">
+-          {safeguards.map((item) => (
+-            <span key={item} className="mission-tag">{item}</span>
+-          ))}
+-        </div>
+       </div>
+     </aside>
+   );
+@@ -702,23 +691,22 @@
+   return (
+     <section className="premium-card p-6">
+       <div className="grid gap-4 md:grid-cols-3">
+-        <ModelItem title="Inference Core" value="YOLOv8" />
+-        <ModelItem title="Input Channels" value="Images and Videos" />
+-        <ModelItem title="Output Feed" value="Preview and Classification Summary" />
++        <ModelItem icon="info" title="Inference Core" value="YOLOv8" />
++        <ModelItem icon="folder" title="Input Channels" value="Images and Videos" />
++        <ModelItem icon="file" title="Output Feed" value="Preview and Classification Summary" />
+       </div>
+     </section>
+   );
+ }
+ 
+-function ModelItem({ title, value }) {
+-  return (
+-    <div className="rounded-[22px] border border-slate-700/80 bg-slate-900/55 p-4 shadow-inner transition duration-200 hover:-translate-y-0.5 hover:bg-slate-900/75">
+-      <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-slate-500">
+-        {title}
+-      </p>
+-      <p className="mt-2 text-sm font-black text-slate-100">
+-        {value}
+-      </p>
++function ModelItem({ title, value, icon }) {
++  return (
++    <div className="aeris-info-card">
++      <div className="aeris-info-icon" aria-hidden="true"><Icon type={icon} className="h-5 w-5" /></div>
++      <div className="min-w-0">
++        <p className="aeris-info-label">{title}</p>
++        <p className="aeris-info-value">{value}</p>
++      </div>
+     </div>
+   );
+ }

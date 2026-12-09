@@ -1,0 +1,29 @@
+--- a/index.html
++++ b/index.html
+@@ -5,3 +5,3 @@
+     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+-    <title>Aerial Threat Detection</title>
++    <title>AERIS AI</title>
+   </head>
+--- a/src/App.jsx
++++ b/src/App.jsx
+@@ -162,3 +162,3 @@
+           src="/logo.png"
+-          alt="Aerial Threat Detection Logo"
++          alt="AERIS AI Logo"
+           className="w-[215px] max-w-full object-contain drop-shadow-[0_18px_34px_rgba(37,99,235,0.25)] sm:w-[235px]"
+@@ -223,3 +223,3 @@
+             <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_18px_rgba(52,211,153,0.8)]" />
+-            Aerial Vision Detection Prototype
++            AERIS AI · Research Prototype
+           </span>
+@@ -227,3 +227,3 @@
+           <h2 className="mt-5 max-w-4xl text-[clamp(2.1rem,4vw,3.6rem)] font-black leading-[0.94] tracking-[-0.065em] text-white">
+-            Aerial Threat Detection for Image and Video Analysis
++            AERIS AI — Aerial Image and Video Research
+           </h2>
+@@ -705,3 +705,3 @@
+     return {
+-      project: "Aerial Threat Detection",
++      project: "AERIS AI",
+       mode: "prototype",

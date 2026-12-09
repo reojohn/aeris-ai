@@ -1,0 +1,164 @@
+/* Phase 6: decorative website shell only. No media, controls or output rules. */
+body.aeris-presentation {
+  background: radial-gradient(ellipse at 90% 0%, rgba(19,75,95,.35), transparent 38%), radial-gradient(ellipse at 0% 35%, rgba(9,48,66,.26), transparent 44%), #07101b;
+}
+.aeris-sitebar {position:relative; z-index:1; border-bottom:1px solid rgba(136,191,215,.17); background:#081421; color:#e7f2f8;}
+.aeris-sitebar-inner {max-width:1600px; margin:auto; padding:12px 24px; display:flex; align-items:center; justify-content:space-between; gap:16px;}
+.aeris-site-title {display:flex;align-items:center;gap:12px;color:#e7f2f8;text-decoration:none;font-size:14px;font-weight:750;letter-spacing:.12em;line-height:1.2;}
+.aeris-site-title small {display:block;color:#87a7b6;font-size:9px;font-weight:600;letter-spacing:.16em;margin-top:4px;}
+.aeris-site-symbol {width:39px;height:39px;border:1px solid #30586c;border-radius:11px;background:linear-gradient(145deg,#1b3b4b,#0a1926);display:grid;place-content:center;grid-auto-flow:column;font-size:24px;font-weight:850;letter-spacing:-.11em;box-shadow:inset 0 1px 0 #ffffff16;}
+.aeris-site-symbol span {color:#73e6f4;}
+.aeris-sitebar nav {display:flex;align-items:center;gap:8px;flex-wrap:wrap;}
+.aeris-sitebar nav a,.aeris-current {display:inline-flex;align-items:center;min-height:36px;padding:7px 13px;border:1px solid transparent;border-radius:8px;font-size:12px;font-weight:650;text-decoration:none;white-space:nowrap;}
+.aeris-sitebar nav a {color:#abc0cd;}
+.aeris-sitebar nav a:hover {color:#e4faff;border-color:#36576a;}
+.aeris-current {color:#83e4f1;border-color:#2a4c5e;background:#112a39;}
+.aeris-sitebar a:focus-visible {outline:2px solid #73e6f4;outline-offset:4px;}
+body.aeris-presentation .app-sidebar {background:linear-gradient(155deg,#0d1c2a,#081320 72%);border:1px solid #254254;box-shadow:0 18px 50px #0005,inset 0 1px 0 #ffffff0c;}
+body.aeris-presentation .hero-card {background:radial-gradient(ellipse at 90% 0%,#17405275,transparent 54%),linear-gradient(145deg,#102435,#0a1725 66%);border:1px solid #29495a;border-radius:24px;box-shadow:0 22px 55px #0003,inset 0 1px 0 #ffffff0b;}
+body.aeris-presentation .hero-card h2 {color:#f1f7fb;}
+body.aeris-presentation .hero-badge {background:#123143;border-color:#366275;color:#9be8f2;}
+@media(max-width:540px){.aeris-sitebar-inner{padding:10px 14px;gap:9px;flex-wrap:wrap;}.aeris-sitebar nav a,.aeris-current{padding:6px 10px;}.aeris-site-title small{font-size:8px;}}
+
+
+/* Phase 6: brand emblem and abstract placeholder artwork only. */
+body.aeris-presentation .aeris-site-symbol {
+  flex: 0 0 43px;
+  width: 43px;
+  height: 43px;
+  border-radius: 12px;
+  background: url("/favicon.png") center / 40px 40px no-repeat, linear-gradient(145deg,#152b39,#081521);
+  font-size: 0;
+  letter-spacing: 0;
+  box-shadow: inset 0 1px 0 rgba(217,245,255,.10);
+}
+body.aeris-presentation .aeris-site-symbol span { display: none; }
+/* Decorative waiting/processing illustration. No sensor data or inference is represented. */
+body.aeris-presentation .preview-box .radar-sweep {
+  position: relative;
+  isolation: isolate;
+  width: 148px;
+  height: 148px;
+  flex-shrink: 0;
+  margin: 20px;
+  border: 1px solid rgba(105, 211, 239, .44);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, #c5faff 0 2px, #2c839c 3px 5px, transparent 6px),
+    repeating-radial-gradient(circle, transparent 0 21px, rgba(93, 190, 219, .20) 22px, transparent 23px),
+    radial-gradient(circle, #112d41 0%, #0a1a2c 54%, #060e1c 100%);
+  box-shadow: 0 0 0 7px rgba(62, 166, 192, .055), 0 0 38px rgba(39, 168, 211, .18), inset 0 0 24px rgba(51, 174, 214, .10);
+  animation: none;
+  transition: none;
+  filter: none;
+}
+body.aeris-presentation .preview-box .radar-sweep::before {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: conic-gradient(from 0deg, transparent 0deg 255deg, rgba(22, 143, 193, .025) 280deg, rgba(48, 192, 235, .22) 330deg, rgba(74, 222, 250, .58) 357deg, #b5faff 359deg, transparent 360deg);
+  animation: aerisDecorativeSweep 1.8s linear infinite;
+}
+body.aeris-presentation .preview-box .radar-sweep::after {
+  content: "";
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  border: 1px solid rgba(99, 192, 218, .16);
+  border-top-color: rgba(140, 235, 250, .7);
+  border-bottom-color: rgba(140, 235, 250, .42);
+  pointer-events: none;
+}
+@keyframes aerisDecorativeSweep {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@media (max-width: 480px) {
+  body.aeris-presentation .preview-box .radar-sweep { width: 112px; height: 112px; margin: 16px; }
+  body.aeris-presentation .preview-box .radar-sweep::after { inset: -9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body.aeris-presentation .preview-box .radar-sweep::before { animation: none; }
+}
+
+/* Phase 8 refinement: compact static model information tiles only. */
+@media(max-width:767px) {
+  body.aeris-presentation .grid:has(> .aeris-info-card) {grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;}
+  body.aeris-presentation .aeris-info-card {padding:10px;gap:8px;min-width:0;min-height:0;align-items:flex-start;flex-direction:column;}
+  body.aeris-presentation .aeris-info-icon {width:30px;height:30px;flex-shrink:0;}
+  body.aeris-presentation .aeris-info-label {font-size:9px;letter-spacing:.08em;overflow-wrap:anywhere;}
+  body.aeris-presentation .aeris-info-value {font-size:12px;line-height:1.4;overflow-wrap:anywhere;}
+  body.aeris-presentation .aeris-info-card:last-child:nth-child(odd) {grid-column:1/-1;}
+}
+
+
+/* Phase 8: mobile-only cosmetic card layout. Desktop rules remain unchanged. */
+@media (max-width: 767px) {
+  body.aeris-presentation .premium-card:has(> #summaryCards),
+  body.aeris-presentation .premium-card:has(> .my-5.grid) {
+    min-width: 0;
+    padding: 14px;
+  }
+  body.aeris-presentation #summaryCards,
+  body.aeris-presentation .premium-card > .my-5.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  body.aeris-presentation #summaryCards > div,
+  body.aeris-presentation .premium-card > .my-5.grid > div {
+    min-width: 0;
+    border-radius: 12px;
+    padding: 10px;
+  }
+  body.aeris-presentation #summaryCards > div > div:first-child {
+    gap: 4px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  body.aeris-presentation #summaryCards > div > div:first-child > div {
+    min-width: 0;
+    gap: 5px;
+  }
+  body.aeris-presentation #summaryCards > div > div:first-child > div > span:first-child {
+    width: 7px; height: 7px; flex-shrink: 0;
+  }
+  body.aeris-presentation #summaryCards > div > div:first-child span {
+    font-size: 9px; letter-spacing: .045em; overflow-wrap: anywhere;
+  }
+  body.aeris-presentation #summaryCards > div > strong {
+    font-size: 28px; margin-top: 12px; padding-right: 26px; overflow-wrap: anywhere;
+  }
+  body.aeris-presentation #summaryCards > div > div:last-child {
+    margin-top: 10px; height: 5px;
+  }
+  body.aeris-presentation #summaryCards > div::after {
+    width: 24px; height: 24px; right: 9px; top: auto; bottom: 22px;
+    transform: none; border-radius: 7px; background-size: 14px 14px, auto;
+  }
+  body.aeris-presentation .premium-card > .my-5.grid {
+    margin-block: 12px;
+  }
+  body.aeris-presentation .premium-card > .my-5.grid > div {
+    gap: 6px; align-items: flex-start; flex-wrap: wrap;
+    min-height: 65px;
+  }
+  body.aeris-presentation .premium-card > .my-5.grid > div > span:first-child {
+    width: 8px; height: 8px; margin-top: 4px;
+  }
+  body.aeris-presentation .premium-card > .my-5.grid > div > div {
+    flex: 1 1 0; min-width: 0;
+  }
+  body.aeris-presentation .premium-card > .my-5.grid > div p {
+    white-space: normal; overflow-wrap: anywhere; font-size: 11px; line-height: 1.3;
+  }
+  body.aeris-presentation .premium-card > .my-5.grid > div p + p {
+    font-size: 8px; letter-spacing: .045em;
+  }
+  body.aeris-presentation .premium-card > .my-5.grid > div::after {
+    position: relative; inset: auto; transform: none; width: 20px; height: 20px;
+    flex: 0 0 20px; border-radius: 6px; background-size: 12px 12px, auto;
+  }
+}

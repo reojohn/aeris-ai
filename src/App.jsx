@@ -1,7 +1,7 @@
 import { useMemo, useRef, useState } from "react";
 
 const supportedTypes = ["jpg", "jpeg", "png", "mp4", "avi", "mov", "mkv"];
-
+const API_URL = "http://127.0.0.1:8000";
 
 const emptySummary = {
   human: 0,
@@ -155,28 +155,44 @@ function StatusBox({ status }) {
 }
 
 function Sidebar() {
+  const navItems = [
+    { label: "Detection", state: "Live" },
+    { label: "Model Summary", state: "Intel" },
+    { label: "Safeguards", state: "Policy" }
+  ];
+
   return (
     <aside className="app-sidebar">
-      <div className="flex justify-center pb-2 pt-1">
-        <img
-          src="/logo.png"
-          alt="Aerial Threat Detection Logo"
-          className="w-[215px] max-w-full object-contain drop-shadow-[0_18px_34px_rgba(37,99,235,0.25)] sm:w-[235px]"
-        />
+      <div className="sidebar-brand-wrap">
+        <div className="sidebar-logo-frame">
+          <img
+            src="/logo.png"
+            alt="AERIS AI Logo"
+            className="w-full max-w-[260px] object-contain drop-shadow-[0_24px_46px_rgba(34,211,238,0.26)] sm:max-w-[300px]"
+          />
+        </div>
+
+        <div className="command-strip">
+          <span className="command-strip-dot" />
+          COMMAND DECK
+        </div>
       </div>
 
       <nav className="grid gap-2 sm:grid-cols-3 lg:grid-cols-1">
-        <a className="nav-link active">Detection</a>
-        <a className="nav-link">Model Summary</a>
-        <a className="nav-link">Ethics Note</a>
+        {navItems.map((item, index) => (
+          <a key={item.label} className={`nav-link ${index === 0 ? "active" : ""}`}>
+            <span className="nav-link-main">{item.label}</span>
+            <span className="nav-link-tag">{item.state}</span>
+          </a>
+        ))}
       </nav>
 
-      <div className="subtle-panel">
+      <div className="subtle-panel command-panel">
         <div className="mb-4 flex items-center justify-between gap-3">
           <span className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-slate-500">
-            System
+            Command Status
           </span>
-          <span className="rounded-full border border-emerald-500/20 bg-emerald-500/10 px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-[0.12em] text-emerald-200">
+          <span className="status-pill status-pill-ready">
             Ready
           </span>
         </div>
@@ -188,15 +204,16 @@ function Sidebar() {
         </div>
       </div>
 
-      <div className="ethics-panel">
-        <div className="flex items-center gap-2 text-amber-100">
+      <div className="ethics-panel mission-panel">
+        <div className="flex items-center gap-2 text-cyan-100">
           <Icon type="shield" className="h-5 w-5" />
-          <strong className="text-sm">Educational Use Only</strong>
+          <strong className="text-sm tracking-[0.02em]">Mission Safeguards</strong>
         </div>
 
-        <p className="text-[13px] leading-relaxed text-slate-400">
-          This system is developed as an academic computer vision prototype for visual classification research and presentation purposes.
+        <p className="text-[13px] leading-relaxed text-slate-300">
+          Local research prototype. Human review required. Not for operational use.
         </p>
+
       </div>
     </aside>
   );
@@ -213,7 +230,7 @@ function SystemRow({ label, value }) {
 
 function Hero() {
   return (
-    <section className="hero-card premium-card">
+    <section className="hero-card premium-card tactical-hero">
       <div className="absolute -right-24 -top-28 h-72 w-72 rounded-full bg-sky-500/15 blur-3xl" />
       <div className="absolute -bottom-28 left-1/3 h-72 w-72 rounded-full bg-violet-500/10 blur-3xl" />
 
@@ -221,15 +238,21 @@ function Hero() {
         <div>
           <span className="hero-badge">
             <span className="h-2 w-2 rounded-full bg-emerald-400 shadow-[0_0_18px_rgba(52,211,153,0.8)]" />
-            Aerial Vision Detection Prototype
+            AERIS AI · Tactical Research Console
           </span>
 
+          <div className="hero-meta-row">
+            <span className="meta-chip">LOCAL NODE</span>
+            <span className="meta-chip">AERIAL REVIEW</span>
+            <span className="meta-chip">4-CLASS SUMMARY</span>
+          </div>
+
           <h2 className="mt-5 max-w-4xl text-[clamp(2.1rem,4vw,3.6rem)] font-black leading-[0.94] tracking-[-0.065em] text-white">
-            Aerial Threat Detection for Image and Video Analysis
+            AERIS AI Tactical Aerial Analysis Console
           </h2>
 
           <p className="mt-4 max-w-3xl text-[15px] leading-relaxed text-slate-400">
-            A prototype for reviewing aerial images and videos with human, soldier, drone, and quadcopter classification summaries.
+            A premium command-style interface for reviewing aerial images and videos with human, soldier, drone, and quadcopter classification summaries.
           </p>
         </div>
 
@@ -572,9 +595,9 @@ function DetectionSummary({ summary }) {
           </h3>
         </div>
 
-        <div className="rounded-2xl border border-slate-700/80 bg-slate-900/70 px-4 py-3 text-right shadow-inner">
+        <div className="summary-total-panel rounded-2xl border border-slate-700/80 bg-slate-900/70 px-4 py-3 text-right shadow-inner">
           <p className="text-[11px] font-extrabold uppercase tracking-[0.14em] text-slate-500">
-            Total
+            Total Tracks
           </p>
           <strong className="text-2xl font-black leading-none text-white">
             {total}
@@ -631,7 +654,7 @@ function ClassLegend() {
           Label Guide
         </p>
         <h3 className="mt-1 text-xl font-black tracking-[-0.04em] text-white">
-          Class Legend
+          Target Legend
         </h3>
       </div>
 
@@ -655,7 +678,7 @@ function ClassLegend() {
         ))}
       </div>
 
-      <div className="rounded-[24px] border border-amber-500/20 bg-amber-500/10 p-4">
+      <div className="legend-note rounded-[24px] border border-amber-500/20 bg-amber-500/10 p-4">
         <p className="text-[13px] leading-relaxed text-amber-50/85">
           Classification labels are based on the project dataset. Human review remains required before interpreting any result in a high-stakes context.
         </p>
@@ -668,23 +691,22 @@ function ModelPanel() {
   return (
     <section className="premium-card p-6">
       <div className="grid gap-4 md:grid-cols-3">
-        <ModelItem title="Detection Engine" value="YOLOv8" />
-        <ModelItem title="Supported Inputs" value="Images and Videos" />
-        <ModelItem title="Output Type" value="Preview and Classification Summary" />
+        <ModelItem icon="info" title="Inference Core" value="YOLOv8" />
+        <ModelItem icon="folder" title="Input Channels" value="Images and Videos" />
+        <ModelItem icon="file" title="Output Feed" value="Preview and Classification Summary" />
       </div>
     </section>
   );
 }
 
-function ModelItem({ title, value }) {
+function ModelItem({ title, value, icon }) {
   return (
-    <div className="rounded-[22px] border border-slate-700/80 bg-slate-900/55 p-4 shadow-inner transition duration-200 hover:-translate-y-0.5 hover:bg-slate-900/75">
-      <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-slate-500">
-        {title}
-      </p>
-      <p className="mt-2 text-sm font-black text-slate-100">
-        {value}
-      </p>
+    <div className="aeris-info-card">
+      <div className="aeris-info-icon" aria-hidden="true"><Icon type={icon} className="h-5 w-5" /></div>
+      <div className="min-w-0">
+        <p className="aeris-info-label">{title}</p>
+        <p className="aeris-info-value">{value}</p>
+      </div>
     </div>
   );
 }
@@ -703,7 +725,7 @@ export default function App() {
 
   const summaryReport = useMemo(() => {
     return {
-      project: "Aerial Threat Detection",
+      project: "AERIS AI",
       mode: "prototype",
       classes: ["Human", "Soldier", "Drone", "Quadcopter"],
       fileName: selectedFile?.name || null,
@@ -761,7 +783,7 @@ export default function App() {
     formData.append("confidence", String(confidence));
 
     try {
-      const response = await fetch("/detect", {
+      const response = await fetch(`${API_URL}/detect`, {
         method: "POST",
         body: formData
       });

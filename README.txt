@@ -1,0 +1,1 @@
+Apply these files into your latest AERIS 3 - final project folder. This patch updates the landing page hero artwork only: it adds the approved AERIS AI image to the landing page and replaces the previous A. orb concept with the system emblem (favicon without text).
